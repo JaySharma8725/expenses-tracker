@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a24">
+  <meta name="description" content="Expenses Tracker: income, expense, monthly budget and savings goal tracking.">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <title>{{ page_title }} · Expenses Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span><strong>Expenses Tracker</strong><small>PERSONAL FINANCE</small></span>
+      </a>
+      <p class="side-label">WORKSPACE</p>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-link {% if active_page == 'overview' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span class="nav-icon">⌂</span>Overview</a>
+        <a class="nav-link {% if active_page == 'transactions' %}active{% endif %}" href="{{ url_for('transactions') }}"><span class="nav-icon">↕</span>Transactions</a>
+        <a class="nav-link {% if active_page == 'budgets' %}active{% endif %}" href="{{ url_for('budgets') }}"><span class="nav-icon">◫</span>Budgets</a>
+        <a class="nav-link {% if active_page == 'goals' %}active{% endif %}" href="{{ url_for('goals') }}"><span class="nav-icon">◎</span>Savings goals</a>
+        <a class="nav-link {% if active_page == 'reports' %}active{% endif %}" href="{{ url_for('reports') }}"><span class="nav-icon">▤</span>Reports</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-star">✦</span>
+        <strong>A clearer view of your money.</strong>
+        <p>Small records can make monthly choices easier.</p>
+        <a href="{{ url_for('budgets') }}">Review budgets <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="sidebar-user"><span class="avatar">ET</span><span><strong>Demo workspace</strong><small>Sample finance data</small></span></div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="crumb"><span>Workspace</span><b>/</b><strong>{{ page_title }}</strong></div>
+        <div class="top-actions">
+          <form class="month-picker" action="{{ request.path }}" method="get">
+            <label for="top-month">Month</label>
+            <input id="top-month" type="month" name="month" value="{{ month_value }}">
+            <button type="submit" class="small-submit">Go</button>
+          </form>
+          <a class="button button-primary" href="{{ url_for('new_transaction') }}"><span aria-hidden="true">＋</span> New transaction</a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-stack" role="status">
+              {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+        <footer class="page-footer"><span>Expenses Tracker</span><span>Academic prototype · Sample data</span></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
+
