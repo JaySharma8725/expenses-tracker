@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">SPENDING PLAN</p><h1>Monthly budgets</h1><p class="subtitle">Set a limit for each category and compare it with actual expenses.</p></div></section>
+<section class="summary-strip"><div><span>Total category limits</span><strong>{{ total_limit|money }}</strong></div><div><span>Spent in {{ month }}</span><strong>{{ total_spent|money }}</strong></div><div><span>Budget categories</span><strong>{{ cards|selectattr('limit', 'gt', 0)|list|length }} / {{ cards|length }}</strong></div></section>
+
+<section class="budget-grid">
+  {% for card in cards %}<article class="panel budget-card">
+    <div class="budget-card-heading"><div><span class="category-orb">{{ card.category[:1] }}</span><div><h2>{{ card.category }}</h2><small>Monthly category limit</small></div></div><span class="budget-state {{ card.status }}">{% if card.status == 'over' %}Over limit{% elif card.status == 'reached' %}Limit reached{% elif card.status == 'near' %}Near limit{% elif card.status == 'not-set' %}Not set{% else %}On track{% endif %}</span></div>
+    <div class="budget-values"><strong>{{ card.spent|money }}</strong><span>{% if card.limit %}of {{ card.limit|money }}{% else %}spent this month{% endif %}</span></div>
+    <div class="progress-track large"><span class="progress-fill {{ card.status }}" style="width: {{ card.bar_percent }}%"></span></div>
+    <p class="budget-message {{ card.status }}">{{ card.message }}</p>
+    <form class="budget-edit-form" method="post" action="{{ url_for('budgets', month=month) }}"><input type="hidden" name="category" value="{{ card.category }}"><label for="limit-{{ loop.index }}">Set limit (₹)</label><div><input id="limit-{{ loop.index }}" type="number" name="limit" min="0" max="100000000" step="0.01" value="{{ card.limit if card.limit else '' }}" placeholder="e.g. 5000"><button class="button button-secondary" type="submit">Save</button></div><small>Enter 0 to remove this limit.</small></form>
+  </article>{% endfor %}
+</section>
+{% endblock %}
+
