@@ -2,6 +2,8 @@
 
 A personal expense tracking web app for recording income and expenses, planning monthly budgets, setting savings goals, and reviewing spending trends.
 
+GitHub stores the source code but does not run this Flask app when the repository link is opened. Download the Windows executable below to run it on a computer. A live browser demo would require separate web hosting.
+
 ## What it includes
 
 - Monthly dashboard with income, expenses, balance, savings rate, category totals, recent activity, and a six-month comparison.
@@ -23,13 +25,13 @@ This version does not need MySQL or SQLite. Data is stored in `instance/tracker_
 
 ## Run on Windows
 
-Double-click `Expenses_Tracker.exe` or `RUN_EXPENSES_TRACKER.bat`. The app opens in your browser at `http://127.0.0.1:5000`. Leave its console window open while using it; press Ctrl+C there to stop.
+Download [Expenses_Tracker.exe](https://github.com/JaySharma8725/expenses-tracker/raw/refs/heads/main/Expenses_Tracker.exe), then double-click it on 64-bit Windows. The app opens in your browser at `http://127.0.0.1:5000`. Leave its console window open while using it; press Ctrl+C there to stop.
 
 The executable bundles Python, Flask and the app's templates and styles. It is built for 64-bit Windows and does not need Python or an internet connection on the computer running it. It saves the JSON data in an `instance` folder beside the executable, so keep this folder on a writable USB drive. The folder includes fictional sample records.
 
 ## Use from a USB drive
 
-Copy the entire `Expenses_Tracker_Final` folder to the USB drive. On a 64-bit Windows computer, open the folder and double-click `Expenses_Tracker.exe`. The `.venv` folder is only for rebuilding and testing the source; the portable executable does not use it.
+For the complete project folder, choose **Code → Download ZIP** on GitHub and extract the archive. Copy the extracted folder to the USB drive, then double-click `Expenses_Tracker.exe` on 64-bit Windows. The executable does not need Python, internet, or a `.venv` folder; it creates an `instance` folder beside itself for app data.
 
 ## Run from source or rebuild the Windows executable
 
